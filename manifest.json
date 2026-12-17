@@ -1,0 +1,16 @@
+{
+  "name": "Autoreact 2.0",
+  "description": "Autoreact 2.1.0 by sy \u2014 Endcord. fade auto.py. Self-only. Skip optimistic, late subscribe, MessageActions+PUT, modifyself desktop headers.",
+  "authors": [
+    {
+      "name": "sy",
+      "id": "0"
+    }
+  ],
+  "main": "index.js",
+  "vendetta": {
+    "icon": "ic_emoji_24px"
+  },
+  "version": "2.1.0",
+  "hash": "a518cec6f5b2f9caae76c739db140099722f8a273ab9195a6ae9869a0fb44aea"
+}
