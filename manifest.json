@@ -1,6 +1,6 @@
 {
   "name": "Autoreact 2.0",
-  "description": "Autoreact 2.2.1 by sy \u2014 Endcord. Delay field no longer resets while typing. ReactionActions primary. Self-only.",
+  "description": "Autoreact 2.3.0 by sy \u2014 Endcord. Fixes Settings infinite re-render on clear. useState drafts. ReactionActions primary. Self-only.",
   "authors": [
     {
       "name": "sy",
@@ -11,6 +11,6 @@
   "vendetta": {
     "icon": "ic_emoji_24px"
   },
-  "version": "2.2.1",
-  "hash": "844869dbdfde031e6b7c91db24171a3e376b1b9bfacb2c7fdce7655ca46c2bc1"
+  "version": "2.3.0",
+  "hash": "84b683f734be4a69c4c034807c98fcd5e5a971c3ebfb9c923fae9c0c637b07f4"
 }
