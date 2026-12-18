@@ -1,6 +1,6 @@
 {
   "name": "Autoreact 2.0",
-  "description": "Autoreact 2.3.0 by sy \u2014 Endcord. Fixes Settings infinite re-render on clear. useState drafts. ReactionActions primary. Self-only.",
+  "description": "Autoreact 2.4.0 by sy \u2014 Robust self-id, ScrollView.",
   "authors": [
     {
       "name": "sy",
@@ -11,6 +11,6 @@
   "vendetta": {
     "icon": "ic_emoji_24px"
   },
-  "version": "2.3.0",
-  "hash": "84b683f734be4a69c4c034807c98fcd5e5a971c3ebfb9c923fae9c0c637b07f4"
+  "version": "2.4.0",
+  "hash": "096c12903ee9f74955c78703030562f32f85df3794aa3de76708d894883ff069"
 }

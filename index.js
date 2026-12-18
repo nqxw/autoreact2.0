@@ -1,6 +1,6 @@
 (()=>{
 /**
- * Autoreact 2.3.0 by sy — Endcord only.
+ * Autoreact 2.4.0 by sy — Endcord only.
  * Fix: Settings "Too many re-renders" when clearing fields.
  * No storage writes / subscribe during Settings render.
  * React.useState drafts for emoji / mode / delay.
@@ -61,7 +61,11 @@ function getToken(){
   return "";
 }
 function meId(){
-  try{if(M.UserStore&&M.UserStore.getCurrentUser){var u=M.UserStore.getCurrentUser();if(u&&u.id)return String(u.id);}}catch(_e){}
+  try{if(M.UserStore&&typeof M.UserStore.getCurrentUser==="function"){var u=M.UserStore.getCurrentUser();if(u&&u.id)return String(u.id);}}catch(_e){}
+  try{if(M.Auth&&typeof M.Auth.getId==="function"){var id=M.Auth.getId();if(id)return String(id);}}catch(_e3){}
+  try{if(M.Auth&&M.Auth.getUserId){var id2=M.Auth.getUserId();if(id2)return String(id2);}}catch(_e4){}
+  try{var m=fbp("getCurrentUser");if(m&&m.getCurrentUser){var u3=m.getCurrentUser();if(u3&&u3.id)return String(u3.id);}}catch(_e5){}
+  try{var m2=fbp("getId","getToken");if(m2&&m2.getId){var id3=m2.getId();if(id3)return String(id3);}}catch(_e6){}
   return "";
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,Math.max(0,ms|0));});}
@@ -180,18 +184,22 @@ async function reactOnce(channelId,messageId,emojiStr){
 function onMessageCreate(payload){
   try{
     if(!readEnabled())return;
-    if(!payload||typeof payload!=="object"||payload.optimistic)return;
-    var message=payload.message;
-    if(!message||!message.id||!message.channel_id)return;
+    if(!payload||typeof payload!=="object")return;
+    if(payload.optimistic)return;
+    var message=payload.message||payload.d||payload;
+    if(!message||typeof message!=="object")return;
+    if(!message.id||!(message.channel_id||message.channelId))return;
     stats.seen++;
-    var authorId=message.author&&message.author.id?String(message.author.id):"";
+    var author=message.author||message.user||null;
+    var authorId=author&&author.id?String(author.id):(message.author_id?String(message.author_id):"");
     if(!authorId)return;
     var me=meId();
     if(!me){resolveMods();me=meId();}
-    if(!me||authorId!==me)return;
+    if(!me){lastError="no self id";return;}
+    if(authorId!==me)return;
     stats.self++;
     var emoji=readEmoji(),delay=readDelay();
-    var ch=String(message.channel_id),mid=String(message.id);
+    var ch=String(message.channel_id||message.channelId),mid=String(message.id);
     setTimeout(function(){reactOnce(ch,mid,emoji).catch(function(e){log("react err",String(e));});},delay);
   }catch(e){log("onMessageCreate",String(e));}
 }
@@ -216,7 +224,7 @@ function onLoad(){
     initDefaultsOnce();
     resolveMods();
     if(!subscribe())setTimeout(function(){if(!subscribe())setTimeout(subscribe,2000);},500);
-    toast("Autoreact 2.3 · "+(readEnabled()?"on":"off")+" · "+readEmoji());
+    toast("Autoreact 2.4.0 · "+(readEnabled()?"on":"off")+" · "+readEmoji());
     log("onLoad 2.3.0");
   }catch(e){log("onLoad",String(e));}
 }
@@ -281,7 +289,7 @@ function Settings(){
   if(Forms&&Forms.FormRow){
     try{
       var kids=[];
-      kids.push(React.createElement(Forms.FormRow,{label:"Autoreact 2.3",subLabel:status}));
+      kids.push(React.createElement(Forms.FormRow,{label:"Autoreact 2.4.0",subLabel:status}));
       if(Forms.FormDivider)kids.push(React.createElement(Forms.FormDivider,null));
       if(Forms.FormSwitch){
         kids.push(React.createElement(Forms.FormRow,{
@@ -302,7 +310,7 @@ function Settings(){
       kids.push(React.createElement(Forms.FormRow,{label:"Quick 👍",onPress:function(){commitEmoji("👍");commitMode("regular");toast("👍");}}));
       kids.push(React.createElement(Forms.FormRow,{label:"Quick ❤️",onPress:function(){commitEmoji("❤️");commitMode("regular");toast("❤️");}}));
       kids.push(React.createElement(Forms.FormRow,{label:"Status",subLabel:status}));
-      if(Forms.FormSection)return React.createElement(Forms.FormSection,{title:"Autoreact 2.3"},kids);
+      if(Forms.FormSection)return React.createElement(Forms.FormSection,{title:"Autoreact 2.4.0"},kids);
       return React.createElement(React.Fragment,null,kids);
     }catch(e){log("Forms",String(e));}
   }
@@ -313,7 +321,7 @@ function Settings(){
       var Touch=RN.TouchableOpacity||RN.Pressable||RN.View;
       var TI=RN.TextInput;
       var rows=[];
-      rows.push(React.createElement(RN.Text,{key:"h",style:{color:"#fff",fontSize:18,fontWeight:"700",margin:16}},"Autoreact 2.3"));
+      rows.push(React.createElement(RN.Text,{key:"h",style:{color:"#fff",fontSize:18,fontWeight:"700",margin:16}},"Autoreact 2.4.0"));
       rows.push(React.createElement(RN.Text,{key:"s",style:{color:"#888",marginHorizontal:16,marginBottom:12}},status));
       function field(label,val,ph,fn){
         rows.push(React.createElement(RN.Text,{key:label+"l",style:{color:"#bbb",marginHorizontal:16,marginTop:8}},label));
@@ -326,7 +334,7 @@ function Settings(){
         React.createElement(RN.Text,{style:{color:"#fff",textAlign:"center",fontWeight:"700"}},readEnabled()?"Enabled":"Disabled")));
       rows.push(React.createElement(Touch,{key:"sub",onPress:doResub,style:{padding:14,backgroundColor:"#5865F2",marginHorizontal:16,borderRadius:8,marginTop:8}},
         React.createElement(RN.Text,{style:{color:"#fff",textAlign:"center",fontWeight:"700"}},"Resubscribe")));
-      return React.createElement(Scroll,{style:{flex:1}},rows);
+      return React.createElement(Scroll,{style:{flex:1},contentContainerStyle:{paddingBottom:48},keyboardShouldPersistTaps:"handled"},rows);
     }catch(e){log("RN",String(e));}
   }
   return null;

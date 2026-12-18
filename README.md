@@ -1,1 +1,1 @@
-Endcord Autoreact 2.3.0 — settings re-render loop fixed
+Autoreact 2.0 2.4.0
