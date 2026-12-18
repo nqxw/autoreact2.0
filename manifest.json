@@ -1,6 +1,6 @@
 {
   "name": "Autoreact 2.0",
-  "description": "Autoreact 2.1.0 by sy \u2014 Endcord. fade auto.py. Self-only. Skip optimistic, late subscribe, MessageActions+PUT, modifyself desktop headers.",
+  "description": "Autoreact 2.2.1 by sy \u2014 Endcord. Delay field no longer resets while typing. ReactionActions primary. Self-only.",
   "authors": [
     {
       "name": "sy",
@@ -11,6 +11,6 @@
   "vendetta": {
     "icon": "ic_emoji_24px"
   },
-  "version": "2.1.0",
-  "hash": "a518cec6f5b2f9caae76c739db140099722f8a273ab9195a6ae9869a0fb44aea"
+  "version": "2.2.1",
+  "hash": "844869dbdfde031e6b7c91db24171a3e376b1b9bfacb2c7fdce7655ca46c2bc1"
 }

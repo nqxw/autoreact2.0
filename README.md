@@ -1,1 +1,1 @@
-Endcord Autoreact 2.1.0 — self messages only
+Endcord Autoreact 2.2.1 — delay input draft fix
